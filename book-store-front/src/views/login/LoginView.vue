@@ -78,7 +78,10 @@
       <section class="form-panel">
         <div class="form-inner">
           <div class="form-header">
-            <h2>登录</h2>
+            <div class="login-title-row">
+              <img src="/logo.png" alt="logo" class="login-logo" />
+              <h2>登录</h2>
+            </div>
             <p>欢迎回来，请输入您的账号</p>
           </div>
 
@@ -636,6 +639,27 @@ async function handleConfirmReset() {
     .form-header {
       margin-bottom: 36px;
 
+      .login-title-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+
+        .login-logo {
+          width: 36px;
+          height: 36px;
+          border-radius: 0;
+          object-fit: cover;
+          box-shadow: none;
+          animation: logoFloat 3s ease-in-out infinite;
+          transition: transform 0.3s ease;
+
+          &:hover {
+            transform: scale(1.15) rotate(-5deg);
+          }
+        }
+      }
+
       h2 {
         font-size: 26px;
         font-weight: 700;
@@ -792,6 +816,13 @@ async function handleConfirmReset() {
 @keyframes capIn {
   0% { opacity: 0; transform: translateX(-12px); }
   100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(2deg); }
+  50% { transform: translateY(-2px) rotate(-1.5deg); }
+  75% { transform: translateY(-7px) rotate(1deg); }
 }
 
 @keyframes formIn {
