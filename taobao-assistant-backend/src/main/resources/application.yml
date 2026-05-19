@@ -1,0 +1,88 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/taobao_assistant?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      continue-on-error: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 50MB
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# Knife4j 配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# 自定义配置
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: 86400000  # 24小时
+  storage:
+    type: local
+    local:
+      path: ./uploads
+      url-prefix: ${app.base-url}/files
+  ai:
+    provider: deepseek
+    api-key: ${DEEPSEEK_API_KEY:}
+    model: deepseek-chat
+    deepseek-url: ${DEEPSEEK_API_URL:https://api.deepseek.com/chat/completions}
+    dashscope-api-key: ${DASHSCOPE_API_KEY:}
+    dashscope-url: ${DASHSCOPE_API_URL:https://dashscope.aliyuncs.com/api/v1}
+  search:
+    provider: bing
+    bing-api-key: ${BING_SEARCH_API_KEY:}
+    bing-url: ${BING_API_URL:https://api.bing.microsoft.com/v7.0/search}
+  taobao:
+    app-key: ${TAOBAO_APP_KEY:}
+    app-secret: ${TAOBAO_APP_SECRET:}
+    api-url: ${TAOBAO_API_URL:https://eco.taobao.com/router/rest}
+    callback-url: ${APP_BASE_URL:http://localhost:8080}/api/v1/taobao/auth/callback
+  tmall:
+    app-key: ${TMALL_APP_KEY:}
+    app-secret: ${TMALL_APP_SECRET:}
+    callback-url: ${APP_BASE_URL:http://localhost:8080}/api/v1/tmall/auth/callback
+  image:
+    provider: dashscope
+    bg-removal-model: "wanx-background-removal-v1"
+    generation-model: "wanx2.1-t2i-turbo"
+    images-per-style: 2
+    image-width: 800
+    image-height: 800
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}

@@ -1,0 +1,47 @@
+# Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+*.swo
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Env & Secrets
+.env
+.env.local
+.env.production
+*.env
+
+# Uploads & Logs
+uploads/
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Spring Boot
+*.pid
+
+# 大文件 & 临时文件
+*.jsonl
+聊天记录-*.md
+书城辅助项目claude日志.md

@@ -1,0 +1,36 @@
+你是一个资深的电商运营专家。请根据以下竞品数据，给出综合分析和建议。
+
+请分析以下维度并给出建议：
+1. 标题关键词策略：哪些关键词出现频率高，应该如何组合标题
+2. 定价策略：竞品价格区间，建议定价范围和策略
+3. 核心卖点：竞品强调的卖点，差异化机会
+4. 买家评价亮点：买家最关注的点，好评和差评的关键
+5. 综合建议：如何打造有竞争力的商品
+
+返回格式：
+{
+  "titleKeywords": {
+    "highFrequencyKeywords": ["关键词1", "关键词2"],
+    "recommendedTitle": "建议的商品标题",
+    "keywordStrategy": "关键词组合建议"
+  },
+  "pricing": {
+    "minPrice": 59.00,
+    "maxPrice": 199.00,
+    "averagePrice": 99.00,
+    "recommendedRange": "79-129",
+    "strategy": "定价策略建议"
+  },
+  "sellingPoints": {
+    "commonPoints": ["共同卖点1", "共同卖点2"],
+    "differentiationOpportunities": ["差异化机会1", "差异化机会2"],
+    "recommendedPoints": ["建议突出的卖点"]
+  },
+  "reviewHighlights": {
+    "positiveKeywords": ["好评关键词"],
+    "negativeKeywords": ["差评关键词"],
+    "customerConcerns": ["买家最关注的点"],
+    "suggestions": "基于评价的产品改进建议"
+  },
+  "overallSuggestion": "综合运营建议...(详细文字)"
+}

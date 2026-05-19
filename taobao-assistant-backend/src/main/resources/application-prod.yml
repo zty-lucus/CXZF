@@ -1,0 +1,29 @@
+# 生产环境配置
+# 必须通过环境变量设置以下变量:
+# DB_URL, DB_USERNAME, DB_PASSWORD, JWT_SECRET
+# APP_BASE_URL, DEEPSEEK_API_KEY, DASHSCOPE_API_KEY
+# BING_SEARCH_API_KEY, TAOBAO_APP_KEY, TAOBAO_APP_SECRET
+# TMALL_APP_KEY, TMALL_APP_SECRET
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 30MB
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+knife4j:
+  enable: false
